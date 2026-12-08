@@ -3914,8 +3914,21 @@
 })();
 
 if ('serviceWorker' in navigator) {
+  // Always check for a newer version: bypass the HTTP cache for the SW script, re-check on
+  // every launch / return to foreground, and reload once if a new version takes over right at launch.
+  const pageStart = Date.now();
+  const hadController = !!navigator.serviceWorker.controller;
+  let swReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if(hadController && !swReloaded && Date.now() - pageStart < 15000){ swReloaded = true; location.reload(); }
+  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw-desjoyaux.js').catch(() => {});
+    navigator.serviceWorker.register('sw-desjoyaux.js', { updateViaCache: 'none' }).then((reg) => {
+      reg.update().catch(() => {});
+      document.addEventListener('visibilitychange', () => {
+        if(document.visibilityState === 'visible') reg.update().catch(() => {});
+      });
+    }).catch(() => {});
   });
 }
 </script>
