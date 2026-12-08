@@ -198,6 +198,16 @@
     padding-bottom:env(safe-area-inset-bottom, 0px);
   }
 
+  /* Credit + version, sitting in the safe-area strip UNDER the keypad (zero height when there is no
+     bottom inset, so it never moves or overlaps the keypad). Hidden in landscape. */
+  .appFooter{
+    position:absolute; left:0; right:0; bottom:0; height:env(safe-area-inset-bottom, 0px);
+    display:flex; align-items:flex-start; justify-content:center; padding-top:min(4px, env(safe-area-inset-bottom, 0px)); box-sizing:border-box;
+    overflow:hidden; pointer-events:none; user-select:none; -webkit-user-select:none;
+    font-size:10px; line-height:12px; letter-spacing:.2px; color:rgba(255,255,255,0.38); white-space:nowrap;
+  }
+  .appFooter .regMark{ margin-left:1px; }
+  @media screen and (orientation: landscape){ .appFooter{ display:none; } }
   /* ---------- unified display ---------- */
   .display{
     background:linear-gradient(180deg,var(--cream),var(--cream-2));
@@ -870,7 +880,6 @@
         </div>
       </div>
 
-      <div style="font-size:11px; color:var(--settings-label); margin-top:12px; text-align:center;">Designed by Mienos</div>
       <div class="modalBtns">
         <button class="btnCancel" id="btnCancel">Annuler</button>
         <button class="btnSave" id="btnSave">Enregistrer</button>
@@ -1061,6 +1070,8 @@
       </div>
     </div>
   </div>
+
+  <div class="appFooter" aria-hidden="true">Designed by Mienos<span class="regMark">®</span> · v1.3</div>
 
   <!-- ===== KEYPAD DRAG HANDLE (swipe down from here to collapse the keypad) ===== -->
   <div class="keypadHandle" id="keypadHandle"><div class="handleBar"></div></div>
